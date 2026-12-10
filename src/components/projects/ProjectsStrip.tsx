@@ -88,16 +88,13 @@ export function ProjectsStrip({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <div className="relative mx-auto max-w-4xl px-6">
+    <div className="mx-auto max-w-4xl px-6">
       <ul
         ref={ref}
         className="no-scrollbar grid auto-cols-[18rem] grid-flow-col grid-rows-1 gap-4 sm:grid-rows-2 pointer-coarse:snap-x pointer-coarse:snap-mandatory overflow-x-auto overscroll-x-contain pb-3 will-change-scroll sm:auto-cols-[20rem]"
       >
         {children}
       </ul>
-      {/* fades are overlays, a mask-image on the scroller repaints every frame */}
-      <div className="pointer-events-none absolute inset-y-0 left-6 w-8 bg-gradient-to-r from-neutral-50 to-transparent dark:from-neutral-950" />
-      <div className="pointer-events-none absolute inset-y-0 right-6 w-8 bg-gradient-to-l from-neutral-50 to-transparent dark:from-neutral-950" />
     </div>
   );
 }
