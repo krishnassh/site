@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 export type IconName =
-  "website" | "github" | "twitter" | "linkedin" | "discord" | "youtube" | "email";
+  "website" | "github" | "twitter" | "linkedin" | "discord" | "youtube" | "email" | "blog";
 
 const stroke = {
   fill: "none",
@@ -17,6 +17,12 @@ const icons: Record<IconName, ReactNode> = {
       <circle cx="12" cy="12" r="10" />
       <path d="M2 12h20" />
       <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+    </svg>
+  ),
+  blog: (
+    <svg viewBox="0 0 24 24" {...stroke}>
+      <path d="M12 20h9" />
+      <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z" />
     </svg>
   ),
   email: (

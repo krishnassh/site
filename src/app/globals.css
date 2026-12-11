@@ -32,3 +32,205 @@
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* blog post body */
+.prose {
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  color: var(--color-neutral-700);
+  overflow-wrap: break-word;
+}
+.dark .prose {
+  color: var(--color-neutral-300);
+}
+.prose > * + * {
+  margin-top: 1.25em;
+}
+.prose :is(h1, h2, h3, h4, strong, th) {
+  color: var(--color-neutral-900);
+  font-weight: 600;
+}
+.dark .prose :is(h1, h2, h3, h4, strong, th) {
+  color: var(--color-neutral-100);
+}
+.prose :is(h1, h2, h3, h4) {
+  line-height: 1.35;
+  scroll-margin-top: 1.5rem;
+}
+.prose :is(h1, h2) {
+  margin-top: 2.25em;
+  font-size: 1.25rem;
+}
+.prose h3 {
+  margin-top: 2em;
+  font-size: 1.0625rem;
+}
+.prose > :first-child {
+  margin-top: 0;
+}
+.prose .anchor:hover::after {
+  content: " #";
+  color: var(--color-neutral-400);
+}
+.prose a:not(.anchor) {
+  text-decoration: underline;
+  text-decoration-color: var(--color-neutral-400);
+  text-underline-offset: 3px;
+}
+.prose a:not(.anchor):hover {
+  text-decoration-color: currentColor;
+}
+.prose ul {
+  list-style: disc;
+  padding-left: 1.25em;
+}
+.prose ol {
+  list-style: decimal;
+  padding-left: 1.25em;
+}
+.prose li + li,
+.prose li > :is(ul, ol) {
+  margin-top: 0.35em;
+}
+.prose .contains-task-list {
+  list-style: none;
+  padding-left: 0;
+}
+.prose blockquote,
+.prose .callout {
+  border-left: 2px solid var(--color-neutral-300);
+  padding-left: 1em;
+  color: var(--color-neutral-500);
+}
+.prose .callout {
+  border: 1px solid var(--color-neutral-200);
+  border-radius: 0.5rem;
+  padding: 0.75em 1em;
+  color: inherit;
+}
+.dark .prose blockquote {
+  border-color: var(--color-neutral-700);
+  color: var(--color-neutral-400);
+}
+.dark .prose .callout {
+  border-color: var(--color-neutral-800);
+}
+.prose hr {
+  margin-block: 2em;
+  border-color: var(--color-neutral-200);
+}
+.dark .prose hr {
+  border-color: var(--color-neutral-800);
+}
+.prose img {
+  max-width: 100%;
+  border-radius: 0.5rem;
+}
+.prose .table-wrap {
+  overflow-x: auto;
+}
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+.prose :is(th, td) {
+  border-bottom: 1px solid var(--color-neutral-200);
+  padding: 0.5em 0.75em;
+  text-align: left;
+}
+.dark .prose :is(th, td) {
+  border-color: var(--color-neutral-800);
+}
+
+/* inline code */
+.prose :not(pre) > code {
+  border-radius: 0.3rem;
+  background: var(--color-neutral-200);
+  padding: 0.15em 0.35em;
+  font-size: 0.85em;
+}
+.dark .prose :not(pre) > code {
+  background: var(--color-neutral-800);
+}
+
+/* fenced code blocks */
+.prose .code-block {
+  position: relative;
+}
+.prose pre {
+  overflow-x: auto;
+  border: 1px solid var(--color-neutral-200);
+  border-radius: 0.5rem;
+  background: #fff;
+  padding-block: 0.9em;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+}
+.dark .prose pre {
+  border-color: var(--color-neutral-800);
+  background: var(--color-neutral-900);
+}
+.prose pre > code {
+  display: grid;
+  min-width: max-content;
+}
+.prose pre [data-line] {
+  padding-inline: 1em;
+}
+.prose pre [data-highlighted-line] {
+  background: rgb(115 115 115 / 0.15);
+}
+.prose pre [data-highlighted-chars] {
+  background: rgb(115 115 115 / 0.25);
+  border-radius: 0.2rem;
+}
+.prose code[data-line-numbers] {
+  counter-reset: line;
+}
+.prose code[data-line-numbers] > [data-line]::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-block;
+  width: 1.5em;
+  margin-right: 1.25em;
+  text-align: right;
+  color: var(--color-neutral-500);
+}
+.prose code span[style*="--shiki"] {
+  color: var(--shiki-light);
+}
+.dark .prose code span[style*="--shiki"] {
+  color: var(--shiki-dark);
+}
+.prose [data-rehype-pretty-code-title] {
+  margin-bottom: 0.4em;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-neutral-500);
+}
+.prose .code-block button {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  cursor: pointer;
+  border-radius: 0.3rem;
+  background: var(--color-neutral-100);
+  padding: 0.1rem 0.5rem;
+  font-size: 0.75rem;
+  color: var(--color-neutral-600);
+  opacity: 0;
+}
+.dark .prose .code-block button {
+  background: var(--color-neutral-800);
+  color: var(--color-neutral-300);
+}
+.prose .code-block:hover button,
+.prose .code-block button:focus-visible {
+  opacity: 1;
+}
+@media (hover: none) {
+  .prose .code-block button {
+    opacity: 1;
+  }
+}
