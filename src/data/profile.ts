@@ -19,6 +19,4 @@ export const profile = {
     "I do Systems-programming and DevOps",
   ],
 
-  // the animated name card up top
-  nameCardColor: "#2f5ff5",
 };

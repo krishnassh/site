@@ -14,6 +14,7 @@ import {
   SCATTERS_MAX,
   SCATTERS_MIN,
   STAGGER,
+  UNIT_SCALE,
 } from "./constants";
 import * as eases from "./eases";
 import { centerX, pick, type Letter } from "./letter";
@@ -21,8 +22,6 @@ import { POSES } from "./poses";
 
 type Options = {
   lines: string[];
-  background: string;
-  ink: string;
 };
 
 // Draws the name on a canvas, scatters it into a molecule and folds it back.
@@ -111,24 +110,32 @@ export class NameAnimation {
     this.render(this.cycleTicks - 1);
   }
 
+  // draw the current frame again, for when the theme changes the ink
+  redraw() {
+    if (!this.running) this.renderStill();
+    else if (this.lastTick >= 0) this.render(this.lastTick);
+  }
+
   private layout() {
     const ctx = this.ctx;
     if (!ctx) return;
     const { width, height } = this.canvas;
+    const unit = height * UNIT_SCALE;
+    const top = (height - unit) / 2;
 
     // size the font so a capital H is CAP_HEIGHT of the card
     ctx.font = `${FONT_WEIGHT} 100px ${this.family}`;
     const capAt100 = ctx.measureText("H").actualBoundingBoxAscent || 72;
-    const size = (CAP_HEIGHT * height * 100) / capAt100;
+    const size = (CAP_HEIGHT * unit * 100) / capAt100;
     this.font = `${FONT_WEIGHT} ${size}px ${this.family}`;
     ctx.font = this.font;
-    this.cell = measureCell(this.family, size, CAP_HEIGHT * height) * BOND.cellScale;
+    this.cell = measureCell(this.family, size, CAP_HEIGHT * unit) * BOND.cellScale;
 
     this.letters = [];
     this.pairs = [];
 
     this.opts.lines.forEach((word, line) => {
-      const baseline = (FIRST_BASELINE + line * LINE_PITCH) * height;
+      const baseline = top + (FIRST_BASELINE + line * LINE_PITCH) * unit;
       const left = (width - ctx.measureText(word).width) / 2;
       const first = this.letters.length;
 
@@ -149,12 +156,12 @@ export class NameAnimation {
         if (i > 0) this.pairs.push([first + i - 1, first + i]);
       }
 
-      this.placePoses(this.letters.slice(first), line, height);
+      this.placePoses(this.letters.slice(first), line, unit);
     });
   }
 
   // works out where each letter of a word goes in every pose
-  private placePoses(word: Letter[], line: number, height: number) {
+  private placePoses(word: Letter[], line: number, unit: number) {
     const typesetMiddle = (centerX(word[0]) + centerX(word[word.length - 1])) / 2;
 
     for (const pose of POSES) {
@@ -163,13 +170,13 @@ export class NameAnimation {
 
       let span = 0;
       for (let i = 1; i < word.length; i++) span += pick(gaps, i - 1);
-      span *= height;
+      span *= unit;
 
-      let x = typesetMiddle + pose.shift[line] * height - span / 2;
+      let x = typesetMiddle + pose.shift[line] * unit - span / 2;
       word.forEach((letter, i) => {
-        if (i > 0) x += pick(gaps, i - 1) * height;
+        if (i > 0) x += pick(gaps, i - 1) * unit;
         letter.poseX.push(x - centerX(letter));
-        letter.poseY.push(pick(dys, i) * height);
+        letter.poseY.push(pick(dys, i) * unit);
       });
     }
   }
@@ -258,10 +265,9 @@ export class NameAnimation {
     const ctx = this.ctx;
     if (!ctx) return;
 
-    ctx.fillStyle = this.opts.background;
-    ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+    ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
     ctx.font = this.font;
-    ctx.fillStyle = this.opts.ink;
+    ctx.fillStyle = getComputedStyle(this.canvas).color; // follows the theme
 
     const strength = this.twitchStrength(t);
     const offsets = this.letters.map((letter, i) => {

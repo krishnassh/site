@@ -9,7 +9,11 @@ export const SCATTERS_MAX = 4;
 // share of the move each letter lags by, so they don't all land together
 export const STAGGER = 0.08;
 
-// sizes are fractions of the card height
+// the layout is drawn on a square-ish unit a bit taller than the card, which
+// trims the empty space above and below the name
+export const UNIT_SCALE = 1.1;
+
+// sizes are fractions of that unit
 export const CAP_HEIGHT = 44 / 304;
 export const FIRST_BASELINE = 140 / 304;
 export const LINE_PITCH = 67.5 / 304;

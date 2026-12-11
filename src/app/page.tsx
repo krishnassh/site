@@ -20,7 +20,7 @@ export default async function Home() {
         <ThemeToggle />
         <Sidebar bio={bio} orgs={orgs} />
         <main className="min-w-0">
-          <NameCard name={profile.name} background={profile.nameCardColor} />
+          <NameCard name={profile.name} />
           <About />
           <Tools />
         </main>

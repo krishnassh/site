@@ -6,8 +6,6 @@ import { NameAnimation } from "./engine";
 
 type Props = {
   name: string; // split on spaces, one word per line
-  background: string;
-  ink?: string;
 };
 
 // next/font gives the pixel font a generated family name, read it back
@@ -22,7 +20,7 @@ function pixelFontFamily() {
   return family;
 }
 
-export function NameCard({ name, background, ink = "#fdfefd" }: Props) {
+export function NameCard({ name }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -44,8 +42,6 @@ export function NameCard({ name, background, ink = "#fdfefd" }: Props) {
     const frame = requestAnimationFrame(() => {
       animation = new NameAnimation(canvas, {
         lines: name.split(" "),
-        background,
-        ink,
       });
       if (!animation.ok) return;
 
@@ -71,6 +67,10 @@ export function NameCard({ name, background, ink = "#fdfefd" }: Props) {
     observer.observe(canvas);
     document.addEventListener("visibilitychange", update);
 
+    // the animation repaints itself, a still frame needs telling about the theme
+    const theme = new MutationObserver(() => animation?.redraw());
+    theme.observe(document.documentElement, { attributes: true });
+
     let resizeTimer = 0;
     const onResize = () => {
       clearTimeout(resizeTimer);
@@ -82,18 +82,18 @@ export function NameCard({ name, background, ink = "#fdfefd" }: Props) {
       cancelAnimationFrame(frame);
       clearTimeout(resizeTimer);
       observer.disconnect();
+      theme.disconnect();
       document.removeEventListener("visibilitychange", update);
       window.removeEventListener("resize", onResize);
       animation?.stop();
     };
-  }, [name, background, ink]);
+  }, [name]);
 
   return (
     <div
       role="img"
       aria-label={name}
-      style={{ backgroundColor: background }}
-      className="relative aspect-[1344/620] w-full select-none overflow-hidden rounded-xl"
+      className="relative aspect-[1344/440] w-full select-none overflow-hidden rounded-md border border-neutral-300 bg-white text-neutral-900 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100"
     >
       <canvas ref={canvasRef} className="h-full w-full" />
     </div>
