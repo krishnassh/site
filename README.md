@@ -19,6 +19,7 @@ Content lives in `src/data`:
 - `links.ts` sidebar links
 - `tools.ts` the tools scroller (icons go in `public/tools`)
 - `repos.ts` extra repos, hidden repos and orgs
+- `buttons.ts` the 88x31 buttons (images go in `public/88x31`)
 
 Pinned repos, orgs and the bio come from GitHub and refresh every couple of
 minutes. Set `GITHUB_TOKEN` if you run into the API rate limit.
