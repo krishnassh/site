@@ -1,5 +1,6 @@
 import { NameCard } from "@/components/name-card/NameCard";
 import { About } from "@/components/sections/About";
+import { Buttons } from "@/components/sections/Buttons";
 import { Projects } from "@/components/sections/Projects";
 import { Tools } from "@/components/sections/Tools";
 import { Videos } from "@/components/sections/Videos";
@@ -23,6 +24,7 @@ export default async function Home() {
           <NameCard name={profile.name} />
           <About />
           <Tools />
+          <Buttons />
         </main>
       </div>
       <Videos />

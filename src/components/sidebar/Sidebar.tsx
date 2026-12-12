@@ -1,7 +1,6 @@
 import { profile } from "@/data/profile";
 import type { Org } from "@/lib/github";
 import { Avatar } from "./Avatar";
-import { Buttons } from "./Buttons";
 import { Links } from "./Links";
 import { Orgs } from "./Orgs";
 
@@ -17,7 +16,6 @@ export function Sidebar({ bio, orgs }: { bio: string | null; orgs: Org[] }) {
       </p>
       <Links />
       <Orgs orgs={orgs} />
-      <Buttons />
     </aside>
   );
 }

@@ -1,4 +1,4 @@
-// 88x31 buttons shown in the sidebar, images live in public/88x31
+// 88x31 buttons shown in a row on the home page, images live in public/88x31
 export const buttons: { file: string; alt: string; href?: string }[] = [
   { file: "krishnassh.gif", alt: "krishnassh" },
   { file: "ssh.gif", alt: "ssh krishna", href: "https://github.com/krishnassh" },
